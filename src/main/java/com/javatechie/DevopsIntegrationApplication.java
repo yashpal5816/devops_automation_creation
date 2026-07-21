@@ -11,7 +11,7 @@ public class DevopsIntegrationApplication {
 
 	@GetMapping
 	public String message(){
-		return "Welcome to Devops Project";
+		return "Welcome to Devops Project Class";
 	}
 
 	public static void main(String[] args) {
