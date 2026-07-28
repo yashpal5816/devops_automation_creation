@@ -7,7 +7,7 @@ pipeline {
     stages {
         stage('Build Maven') {
             steps {
-                checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/maysharma123/devops_automation.git']])
+                checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/yashpal5816/devops_automation.git']])
                 sh 'mvn clean install'
             }
         }
@@ -16,14 +16,14 @@ pipeline {
                 script {
                     sh 'docker rm -f $(docker ps -aq)'
                     sh 'docker rmi -f $(docker images -aq)'
-                    sh 'docker build -t mayanksharma12/myimage .'
+                    sh 'docker build -t singhyash19/myimage .'
                 }
             }
         }
         stage ('Docker build Container') {
             steps {
                 script {
-                    sh 'docker run -itd --name mycon -p 8081:8080  mayanksharma12/myimage '
+                    sh 'docker run -itd --name mycon -p 8081:8080  singhyash19/myimage '
                 }
             }
         }
@@ -39,7 +39,7 @@ pipeline {
 
                 sh '''
                 echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin
-                docker push mayanksharma12/myimage
+                docker push singhyash19/myimage
                 '''
             }
         }
